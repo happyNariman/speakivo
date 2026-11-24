@@ -96,7 +96,7 @@ Speakivo treats voice as a first-class citizen for both **input** (Speech-to-Tex
                      │                            context.download()
                      │                                   │
                      │                     OpenAISpeechToTextService
-                     │                    (whisper-1 / gpt-transcribe)
+                     │                            (gpt-transcribe)
                      │                                   │
                      │                             ai_usage (STT)
                      │                                   │
@@ -139,15 +139,17 @@ Speakivo treats voice as a first-class citizen for both **input** (Speech-to-Tex
 ```
 
 ### Response Modality Resolution Hierarchy:
+
 1. **Global Kill-Switch**: If `VOICE_REPLY_ENABLED=false` $\to$ all responses are delivered as text.
 2. **Explicit User Request**: Highest priority signal detected deterministically:
-   - *"Answer in writing"*, *"Please write the answer"*, *"Don't send audio"* $\to$ **Text**.
-   - *"Please reply with a voice message"*, *"Say it out loud"*, *"Explain verbally"* $\to$ **Voice**.
+   - _"Answer in writing"_, _"Please write the answer"_, _"Don't send audio"_ $\to$ **Text**.
+   - _"Please reply with a voice message"_, _"Say it out loud"_, _"Explain verbally"_ $\to$ **Voice**.
 3. **Agent Pedagogical Decision**: The AI Agent selects `modality: "voice"` when demonstrating pronunciation, phonetic sounds, or listening practice.
 4. **Input Modality Default**: Incoming voice messages reply with voice when `DEFAULT_VOICE_REPLY_TO_VOICE_MESSAGE=true`.
 5. **Application Baseline**: Default text conversation.
 
 ### Multimodal Pipeline Highlights:
+
 - **Zero Disk I/O & Memory-Only**: Audio buffers are processed entirely in-memory using Opus format (`audio/ogg`) without temporary files or `ffmpeg` transcoding.
 - **Deterministic Markdown Normalization**: Presentation markup (`**bold**`, `*italic*`, `` `code` ``, links, lists) is stripped before speech synthesis without extra LLM overhead, preserving target words and pronunciation pauses.
 - **Graceful Text Fallback**: If the TTS provider encounters a network or quota error, the user's answer is automatically delivered as clean text without dropping the message.
@@ -208,6 +210,7 @@ npm run eval -- --case voice-modality-explicit-written-001
 ## 💬 Example Conversations
 
 ### Voice Conversation
+
 ```text
 User: 🎤 [Voice Message: "Yesterday I go to the cinema with my friends."]
 
@@ -217,6 +220,7 @@ Bot:  🔊 [Voice Message: "Yesterday I went to the cinema with my friends.
 ```
 
 ### Explicit Modality Override
+
 ```text
 User: 🎤 [Voice Message: "Can you explain the difference between for and since? Please answer in writing."]
 
@@ -231,27 +235,27 @@ Bot:  💬 "Here is the difference:
 
 All configuration is managed through environment variables and validated at startup via Zod:
 
-| Variable                                | Type      | Default           | Description                                                        |
-| --------------------------------------- | --------- | ----------------- | ------------------------------------------------------------------ |
-| `TELEGRAM_BOT_TOKEN`                    | `string`  | _required_        | Telegram Bot token from @BotFather                                 |
-| `ADMIN_TELEGRAM_ID`                     | `number`  | _optional_        | Admin Telegram user ID to receive startup notifications and `/status` |
-| `OPENAI_API_KEY`                        | `string`  | _required_        | OpenAI API key                                                     |
+| Variable                                | Type      | Default           | Description                                                                     |
+| --------------------------------------- | --------- | ----------------- | ------------------------------------------------------------------------------- |
+| `TELEGRAM_BOT_TOKEN`                    | `string`  | _required_        | Telegram Bot token from @BotFather                                              |
+| `ADMIN_TELEGRAM_ID`                     | `number`  | _optional_        | Admin Telegram user ID to receive startup notifications and `/status`           |
+| `OPENAI_API_KEY`                        | `string`  | _required_        | OpenAI API key                                                                  |
 | `OPENAI_ADMIN_API_KEY`                  | `string`  | _optional_        | OpenAI Admin API key (`sk-admin-...`) for live billed dollar costs in `/status` |
-| `DATABASE_URL`                          | `string`  | _required_        | PostgreSQL connection string                                       |
-| `OPENAI_MODEL`                          | `string`  | `gpt-5.6-luna`    | Chat model identifier (e.g., `gpt-5.6-luna`, `gpt-4o`, `gpt-4o-mini`) |
-| `OPENAI_TRANSCRIPTION_MODEL`            | `string`  | `whisper-1`        | Speech-to-Text model (e.g., `whisper-1`, `gpt-transcribe`)          |
-| `VOICE_REPLY_ENABLED`                   | `boolean` | `true`            | Global kill-switch for voice reply synthesis                       |
-| `DEFAULT_VOICE_REPLY_TO_VOICE_MESSAGE`  | `boolean` | `true`            | Whether incoming voice messages default to voice replies           |
-| `OPENAI_TTS_MODEL`                      | `string`  | `gpt-4o-mini-tts` | Text-to-Speech model (e.g., `gpt-4o-mini-tts`, `tts-1`)            |
-| `OPENAI_TTS_VOICE`                      | `string`  | `marin`           | Text-to-Speech voice identifier (e.g., `marin`, `cedar`, `alloy`)  |
-| `OPENAI_TTS_INSTRUCTIONS`               | `string`  | _natural/warm_    | Default voice delivery and intonation instructions                 |
-| `AI_SHORT_CONTEXT_ENABLED`              | `boolean` | `true`            | Enable/disable input token budget enforcement                      |
-| `AI_SHORT_CONTEXT_MAX_INPUT_TOKENS`     | `number`  | `272000`          | Maximum allowed input tokens                                       |
-| `AI_SHORT_CONTEXT_SAFETY_MARGIN_TOKENS` | `number`  | `5000`            | Safety margin subtracted from max tokens                           |
-| `AI_SHORT_CONTEXT_STRATEGY`             | `string`  | `truncate_oldest` | Context reduction strategy when exceeding budget                   |
-| `LANGUAGE_LEVEL_ASSESSMENT_ENABLED`     | `boolean` | `true`            | Enable/disable dynamic language level assessment                   |
-| `LANGUAGE_LEVEL_MIN_CONFIDENCE`         | `number`  | `0.75`            | Minimum confidence threshold for level proposals                   |
-| `LANGUAGE_LEVEL_MIN_EVIDENCE`           | `number`  | `5`               | Minimum evidence items required for level proposals                |
+| `DATABASE_URL`                          | `string`  | _required_        | PostgreSQL connection string                                                    |
+| `OPENAI_MODEL`                          | `string`  | `gpt-6-luna`      | Chat model identifier (e.g., `gpt-6-luna`, `gpt-4o`, `gpt-4o-mini`)             |
+| `OPENAI_TRANSCRIPTION_MODEL`            | `string`  | `gpt-transcribe`  | Speech-to-Text model (e.g., `gpt-transcribe`)                                   |
+| `VOICE_REPLY_ENABLED`                   | `boolean` | `true`            | Global kill-switch for voice reply synthesis                                    |
+| `DEFAULT_VOICE_REPLY_TO_VOICE_MESSAGE`  | `boolean` | `true`            | Whether incoming voice messages default to voice replies                        |
+| `OPENAI_TTS_MODEL`                      | `string`  | `gpt-4o-mini-tts` | Text-to-Speech model (e.g., `gpt-4o-mini-tts`, `tts-1`)                         |
+| `OPENAI_TTS_VOICE`                      | `string`  | `marin`           | Text-to-Speech voice identifier (e.g., `marin`, `cedar`, `alloy`)               |
+| `OPENAI_TTS_INSTRUCTIONS`               | `string`  | _natural/warm_    | Default voice delivery and intonation instructions                              |
+| `AI_SHORT_CONTEXT_ENABLED`              | `boolean` | `true`            | Enable/disable input token budget enforcement                                   |
+| `AI_SHORT_CONTEXT_MAX_INPUT_TOKENS`     | `number`  | `272000`          | Maximum allowed input tokens                                                    |
+| `AI_SHORT_CONTEXT_SAFETY_MARGIN_TOKENS` | `number`  | `5000`            | Safety margin subtracted from max tokens                                        |
+| `AI_SHORT_CONTEXT_STRATEGY`             | `string`  | `truncate_oldest` | Context reduction strategy when exceeding budget                                |
+| `LANGUAGE_LEVEL_ASSESSMENT_ENABLED`     | `boolean` | `true`            | Enable/disable dynamic language level assessment                                |
+| `LANGUAGE_LEVEL_MIN_CONFIDENCE`         | `number`  | `0.75`            | Minimum confidence threshold for level proposals                                |
+| `LANGUAGE_LEVEL_MIN_EVIDENCE`           | `number`  | `5`               | Minimum evidence items required for level proposals                             |
 
 ---
 

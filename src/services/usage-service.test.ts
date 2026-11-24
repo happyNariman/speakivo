@@ -77,7 +77,7 @@ describe("AI Usage Tracking & Analytics", () => {
         runId: randomUUID(),
         agentName: "language-tutor",
         provider: "openai",
-        model: "gpt-5.6-luna",
+        model: "gpt-6-luna",
         operation: "agent_response",
         inputModality: "text",
         outputModality: "text",
@@ -96,7 +96,7 @@ describe("AI Usage Tracking & Analytics", () => {
       assert.equal(record.sessionId, testSessionId);
       assert.equal(record.messageId, testMessageId);
       assert.equal(record.provider, "openai");
-      assert.equal(record.model, "gpt-5.6-luna");
+      assert.equal(record.model, "gpt-6-luna");
       assert.equal(record.operation, "agent_response");
       assert.equal(record.inputTokens, 150);
       assert.equal(record.outputTokens, 50);
@@ -180,7 +180,7 @@ describe("AI Usage Tracking & Analytics", () => {
         runId,
         agentName: "language-tutor",
         provider: "openai",
-        model: "gpt-5.6-luna",
+        model: "gpt-6-luna",
         operation: "agent_response",
         rawResponses: mockResponses,
       });
@@ -237,9 +237,9 @@ describe("AI Usage Tracking & Analytics", () => {
       const byModel = await usageService.getUserUsageByModel(testUserId);
 
       assert.ok(Array.isArray(byModel));
-      assert.ok(byModel.length >= 2); // gpt-5.6-luna and gpt-4o-mini
+      assert.ok(byModel.length >= 2); // gpt-6-luna and gpt-4o-mini
 
-      const lunaStats = byModel.find((m) => m.model === "gpt-5.6-luna");
+      const lunaStats = byModel.find((m) => m.model === "gpt-6-luna");
       assert.ok(lunaStats);
       assert.ok(lunaStats.requestCount >= 4);
       assert.ok(lunaStats.totalTokens > 0);
@@ -311,7 +311,7 @@ describe("AI Usage Tracking & Analytics", () => {
       try {
         const records = await usageService.recordAgentRunUsage({
           userId: invalidUserId,
-          model: "gpt-5.6-luna",
+          model: "gpt-6-luna",
           rawResponses: [
             {
               usage: new Usage({ input_tokens: 50, output_tokens: 10, total_tokens: 60 }),

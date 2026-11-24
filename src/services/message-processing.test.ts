@@ -44,7 +44,7 @@ describe("MessageProcessingService — Text & Voice Pipeline with Response Modal
         text: "Yesterday I went to the grocery store.",
         language: input.language ?? "en",
         durationSeconds: 4.2,
-        model: "whisper-1",
+        model: "gpt-transcribe",
         usage: { duration_seconds: 4.2 },
       };
     },
@@ -182,7 +182,7 @@ describe("MessageProcessingService — Text & Voice Pipeline with Response Modal
         return {
           text: "Explain Past Simple, but answer in writing please.",
           language: "en",
-          model: "whisper-1",
+          model: "gpt-transcribe",
         };
       },
     };
@@ -268,7 +268,7 @@ describe("MessageProcessingService — Text & Voice Pipeline with Response Modal
       transcribe: async (): Promise<TranscriptionResult> => {
         return {
           text: "   ",
-          model: "whisper-1",
+          model: "gpt-transcribe",
         };
       },
     };

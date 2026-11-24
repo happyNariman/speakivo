@@ -36,12 +36,12 @@ describe("OpenAI Speech-to-Text Service", () => {
     assert.equal(result.text, "Hello, this is a transcribed voice message.");
     assert.equal(result.language, "en");
     assert.equal(result.durationSeconds, 3.5);
-    assert.equal(result.model, "whisper-1");
+    assert.equal(result.model, "gpt-transcribe");
     assert.deepEqual(result.usage, { type: "duration", seconds: 3.5 });
 
     const args = capturedArgs as { language?: string; model?: string };
     assert.equal(args.language, "en");
-    assert.equal(args.model, "whisper-1");
+    assert.equal(args.model, "gpt-transcribe");
   });
 
   it("should support German language hint", async () => {

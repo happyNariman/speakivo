@@ -35,19 +35,20 @@
     "eval:continuation": "tsx evals/cli.ts --category continuation"
   },
   "dependencies": {
-    "@openai/agents": "^0.17.0",
-    "drizzle-orm": "^0.45.2",
-    "gramio": "^0.10.0",
-    "js-tiktoken": "^1.0.0",
+    "@openai/agents": "^0.22.0",
+    "drizzle-orm": "^0.45.4",
+    "gramio": "^0.15.3",
+    "@gramio/format": "^0.12.1",
+    "js-tiktoken": "^1.0.21",
     "marked": "^15.0.12",
-    "openai": "^7.5.0",
-    "postgres": "^3.4.9",
-    "zod": "^4.4.3"
+    "openai": "^7.63.0",
+    "postgres": "^4.1.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "drizzle-kit": "^0.31.10",
-    "tsx": "^4.19.0",
-    "typescript": "^5.8.0"
+    "@types/node": "^26.6.6",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
   }
 }
